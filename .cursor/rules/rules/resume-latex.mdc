@@ -1,0 +1,537 @@
+---
+alwaysApply: true
+---
+
+\documentclass[letterpaper,11pt]{article}
+
+% --- Encoding and Font Handling ---
+\usepackage[utf8]{inputenc} % Allows direct use of UTF-8 characters (e.g., accents)
+\usepackage[T1]{fontenc}    % Improves font encoding and hyphenation
+
+% --- Page Layout ---
+\usepackage[left=0.4in, right=0.4in, bottom=0.25in, top=0.3in]{geometry} % Slightly reduced bottom margin
+
+% --- Graphics ---
+\usepackage{graphicx} % Required for including images (like the LeetCode icon)
+
+% --- Hyperlinks ---
+\usepackage[hidelinks]{hyperref} % Creates clickable links (URLs, emails)
+\hypersetup{
+  colorlinks=true, % Color the links
+  urlcolor=blue    % Set URL color to blue
+}
+
+% --- Additional Packages ---
+\usepackage{enumitem}   % Provides control over list environments (itemize, enumerate)
+\usepackage{titlesec}   % Allows customization of section titles
+\usepackage{xcolor}     % Provides color capabilities
+\usepackage{fontawesome5} % Provides access to icons (Font Awesome 5)
+\usepackage{calc}       % For calculations if needed (good practice)
+
+% --- Make PDF ATS (Accessibility) Friendly ---
+\usepackage{accsupp} % BeginAccSupp/EndAccSupp for accessibility
+\pdfgentounicode=1  % Helps with character copying from PDF
+
+% --- Section Formatting ---
+% Defines the appearance of \section titles
+\titleformat{\section}
+  {\fontsize{14}{14}\selectfont\bfseries\color{black}} % Restored section title size
+  {}
+  {0em}
+  {}[\vspace{0pt}\titlerule\vspace{0pt}] % Minimal rule spacing
+% Add spacing before and after section titles
+\titlespacing*{\section}
+  {0pt} % Left margin
+  {7pt} % Slightly reduced space BEFORE
+  {4pt}  % Slightly reduced space AFTER
+
+%-------------------------------------------------------------------------------
+%                           CUSTOM COMMANDS
+%-------------------------------------------------------------------------------
+
+
+
+\makeatletter
+\renewcommand\small{%
+  \@setfontsize\small{10pt}{12pt}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\Large{%
+  \@setfontsize\Large{14pt}{14pt}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\large{%
+  \@setfontsize\large{12pt}{12pt}%
+}
+\makeatother
+
+
+% --- Command for a standard resume bullet point ---
+% #1: The text content of the bullet point
+\newcommand{\resumeBulletPoint}[1]{%
+  \item\small{#1} % Creates a list item, sets text to small. Removed negative vspace.
+}
+
+% --- Command for the heading of an Education entry ---
+% #1: University/Institution Name
+% #2: Date Range
+% #3: Degree/Course Name (and GPA)
+% #4: Location
+\newcommand{\educationEntryHeading}[4]{%
+  \item
+    \begin{tabular*}{1.0\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+      \textbf{\large #1} &
+      \textbf{\small #2} \\[2pt]
+      \textit{\small #3} &
+      \textit{\small #4} \\
+    \end{tabular*}
+}
+
+% --- Command for the heading of a Work Experience entry ---
+% #1: Company Name
+% #2: Date Range
+% #3: Job Title
+% #4: Location
+% #5: Tech Stack (Skills should be provided here)
+\newcommand{\experienceEntryHeading}[5]{%
+  \vspace{0pt}\item
+    \begin{tabular*}{1.0\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+      \textbf{\large #1} &
+      \textbf{\small #2} \\[1.5pt]
+      \textit{\small #3} &
+      \textit{\small #4} \\[1pt]
+      \multicolumn{2}{@{}l@{}}{\textit{#5}}
+    \end{tabular*}\vspace{1.5pt}
+}
+
+% --- Command for the heading of a project entry ---
+% #1: Project Title (potentially with hyperlink)
+% #2: Date Range
+\newcommand{\projectEntryHeading}[3]{%
+  \vspace{0pt}\item
+    \begin{tabular*}{1.0\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+      \textbf{\large #1} &
+      \textbf{\small #2} \\[1.5pt]
+      \multicolumn{2}{@{}l@{}}{\textit{#3}}
+    \end{tabular*}\vspace{1.5pt}
+}
+
+% --- Redefine the default bullet point symbol ---
+\renewcommand\labelitemi{$\bullet$} % Sets the primary list bullet to a standard bullet
+
+% --- Environment start/end for the main list holding experience/education/project entries ---
+% Added itemsep for spacing between entries
+\newcommand{\entryListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=3.5pt, topsep=0pt, parsep=0pt, partopsep=0pt]} % Starts itemize with no left margin/label, adds space between items
+\newcommand{\entryListEnd}{\end{itemize}} % Ends the itemize environment
+
+% --- Environment start/end for the bullet points within an entry ---
+% Adjusted margins and spacing for readability
+\newcommand{\bulletListStart}{\begin{itemize}[leftmargin=0.3in, label=\textbullet, itemsep=1.5pt, topsep=1.5pt, parsep=0pt, partopsep=0pt]}
+% Starts itemize with small indent, space between bullets, space before first bullet
+\newcommand{\bulletListEnd}{\end{itemize}} % Ends the itemize environment. Removed negative vspace.
+
+% --- Document Starts ---
+\begin{document}
+
+% ----------------- Heading -----------------
+\begin{center}
+    {\Huge Krishna Akasam} \\[3pt]
+    \small{
+    \faPhone~+1 (407) 706 5298 \quad
+    \faEnvelope~\href{mailto:krishnacs112k@gmail.com}{krishnacs112k@gmail.com}
+    \quad
+    \faGithub~\href{https://github.com/krishna-AK}{Github}
+    \quad
+    \href{https://leetcode.com/u/krishnaAk/}{\includegraphics[height=9pt]{leetcode-icon.png} LeetCode}
+    \quad
+    \faLinkedin~\href{https://www.linkedin.com/in/krishna-akasam-8155571a1/}{Linkedin}
+    }
+\end{center}
+\vspace{2pt}
+
+
+\vspace{-10pt}
+% ----------------- Education -----------------
+\section{Education}
+\entryListStart % Start the list for education entries
+  \educationEntryHeading
+    {University of Central Florida}{Aug 2023 -- April 2025} % #1 Institution, #2 Dates
+    {Master of Science, Computer Science (GPA: 3.87/4.0)}{Orlando, FL} % #3 Degree, #4 Location (Added GPA label)
+
+  % \educationEntryHeading % Example of adding Bachelor's back
+  %   {BMS Institute of Technology \& Management}{Aug 2017 -- Aug 2021}
+  %   {Bachelor of Engineering, Computer Science (GPA: 7.25/10.0)}{Bangalore, India}
+
+\entryListEnd % End the list for education entries
+
+% ----------------- Achievements -----------------
+% Consider merging this into Projects or Experience if space is needed
+\section{Achievements}
+% \vspace{4pt}
+\bulletListStart % Start a standard bullet list
+    \resumeBulletPoint{Built \href{https://fyndbest.com}{\textbf{FyndBest.com}} from scratch, a production-grade price comparison website that tracks thousands of electronics online daily in the Indian marketplace. Leveraged AI tools (like Cursor) for rapid development.}
+\bulletListEnd % End the bullet list
+\vspace{2pt}
+
+%% ----------------- Work Experience -----------------
+\section{Work Experience}
+\entryListStart
+
+\experienceEntryHeading
+  {Money View (Fintech Unicorn)}{Aug 2021 -- Jul 2023}
+  {FullStack Software Engineer}{Bangalore, India}
+  {React, TypeScript, Java, Spring Boot, AWS, REST APIs, Microservices}
+  \bulletListStart
+    \resumeBulletPoint{Real-Time Analytics Dashboard: Designed and implemented a React and TypeScript-based dashboard with Material UI and Recharts, providing real-time and historical analytics on loan statuses (disbursed, approved, onboarded, etc.) across all partners. Architected a data pipeline using Debezium CDC, Kafka, and TimescaleDB to deliver actionable business insights.}
+    \resumeBulletPoint{Partner Integration: Engineered robust backend modules to seamlessly onboard Piramal Finance, a new NBFC partner, into Money View's lending ecosystem, driving over \$10M in monthly transactions and supporting secure, scalable financial operations.}
+    \resumeBulletPoint{Microservice Migration: Led Clix Capital's integration transition to a dedicated microservice, achieving zero downtime while enhancing scalability and risk management through optimized API performance.}
+    \resumeBulletPoint{High-Performance Document Generation: Developed a scalable AWS Lambda-powered system for generating loan agreements, reducing processing times by 70\% and significantly increasing throughput and operational efficiency.}
+  \bulletListEnd
+
+\experienceEntryHeading
+  {Money View}{Mar 2021 -- Jul 2021}
+  {Software Engineer Intern}{Bangalore, India}
+  {Java, Spring Boot, AWS SQS, Microservices}
+  \bulletListStart
+    \resumeBulletPoint{Workflow Automation: Automated loan application workflows, reducing processing times and increasing throughput by streamlining backend operations and supporting business growth.}
+    \resumeBulletPoint{Asynchronous Messaging: Built a reliable, scalable SQS-based messaging framework to enhance inter-service communication, improving system dependability and resilience.}
+  \bulletListEnd
+
+\entryListEnd
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ----------------- Projects -----------------
+\section{Projects}
+\entryListStart % Start the list for project entries
+
+  \projectEntryHeading % Use the custom command for a project heading
+    {Capsule-based Autoencoder for Deep Image Manipulation (\href{https://github.com/krishna-AK/Deep-Image-Manipulation}{GitHub})}{Sep 2023 -- Nov 2023}
+    {Python, PyTorch, Deep Learning, CUDA}
+    \bulletListStart % Start the bullet list for this project
+      \resumeBulletPoint{Extended Adobe’s Swapping Autoencoder (from the “Deep Image Manipulation” paper) by integrating a Capsule Network–based encoder, enhancing feature extraction and structural accuracy in generated samples.}
+      \resumeBulletPoint{Trained and evaluated the model in PyTorch with CUDA acceleration on large image datasets for efficient GPU parallelism.}
+    \bulletListEnd % End the bullet list for this project
+
+  \projectEntryHeading % Use the custom command for a project heading
+    {AI-Powered Price Comparison Platform (\href{https://github.com/krishna-AK/Product-Aggregator-and-Tracker}{GitHub})}{Apr 2024 -- Jul 2024}
+    {Python, FastAPI, Angular, MongoDB, AWS, GitHub Actions}
+    \bulletListStart % Start the bullet list for this project
+      \resumeBulletPoint{Designed and built a full-stack application to track hundreds of product prices in real time across multiple e-commerce sites and product categories in the Indian marketplace.}
+      \resumeBulletPoint{Integrated LLM-driven pipelines to extract, normalize, and aggregate product details and pricing data for consistency across listings and categories.}
+      % \resumeBulletPoint{Deployed on AWS with Cloudflare security and set up CI/CD pipelines using GitHub Actions.}
+    \bulletListEnd % End the bullet list for this project
+
+\entryListEnd % End the list for project entries
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ----------------- Technical Skills -----------------
+\section{Technical Skills}
+\vspace{2pt}
+\bulletListStart
+  \resumeBulletPoint{\textbf{Frontend:} React, TypeScript, JavaScript, Material UI, React Navigation, Recharts, Jest, Webpack, HTML5/CSS3}
+  \resumeBulletPoint{\textbf{Backend \& Architecture:} Java, Spring Boot, Microservices, REST APIs, Kafka, AWS Lambda, MySQL, SQS}
+  \resumeBulletPoint{\textbf{Development Practices:} Test-Driven Development, Code Reviews, Performance Optimization, Web Security, CI/CD, Git}
+  \resumeBulletPoint{\textbf{Professional:} Technical Leadership, Product Lifecycle, Cross-team Collaboration, Mentorship, Agile Methodologies}
+\bulletListEnd
+
+\end{document}
+% --- Document Ends ---\documentclass[letterpaper,11pt]{article}
+
+% --- Encoding and Font Handling ---
+\usepackage[utf8]{inputenc} % Allows direct use of UTF-8 characters (e.g., accents)
+\usepackage[T1]{fontenc}    % Improves font encoding and hyphenation
+
+% --- Page Layout ---
+\usepackage[left=0.4in, right=0.4in, bottom=0.25in, top=0.3in]{geometry} % Slightly reduced bottom margin
+
+% --- Graphics ---
+\usepackage{graphicx} % Required for including images (like the LeetCode icon)
+
+% --- Hyperlinks ---
+\usepackage[hidelinks]{hyperref} % Creates clickable links (URLs, emails)
+\hypersetup{
+  colorlinks=true, % Color the links
+  urlcolor=blue    % Set URL color to blue
+}
+
+% --- Additional Packages ---
+\usepackage{enumitem}   % Provides control over list environments (itemize, enumerate)
+\usepackage{titlesec}   % Allows customization of section titles
+\usepackage{xcolor}     % Provides color capabilities
+\usepackage{fontawesome5} % Provides access to icons (Font Awesome 5)
+\usepackage{calc}       % For calculations if needed (good practice)
+
+% --- Make PDF ATS (Accessibility) Friendly ---
+\usepackage{accsupp} % BeginAccSupp/EndAccSupp for accessibility
+\pdfgentounicode=1  % Helps with character copying from PDF
+
+% --- Section Formatting ---
+% Defines the appearance of \section titles
+\titleformat{\section}
+  {\fontsize{14}{14}\selectfont\bfseries\color{black}} % Restored section title size
+  {}
+  {0em}
+  {}[\vspace{0pt}\titlerule\vspace{0pt}] % Minimal rule spacing
+% Add spacing before and after section titles
+\titlespacing*{\section}
+  {0pt} % Left margin
+  {7pt} % Slightly reduced space BEFORE
+  {4pt}  % Slightly reduced space AFTER
+
+%-------------------------------------------------------------------------------
+%                           CUSTOM COMMANDS
+%-------------------------------------------------------------------------------
+
+
+
+\makeatletter
+\renewcommand\small{%
+  \@setfontsize\small{10pt}{12pt}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\Large{%
+  \@setfontsize\Large{14pt}{14pt}%
+}
+\makeatother
+
+\makeatletter
+\renewcommand\large{%
+  \@setfontsize\large{12pt}{12pt}%
+}
+\makeatother
+
+
+% --- Command for a standard resume bullet point ---
+% #1: The text content of the bullet point
+\newcommand{\resumeBulletPoint}[1]{%
+  \item\small{#1} % Creates a list item, sets text to small. Removed negative vspace.
+}
+
+% --- Command for the heading of an Education entry ---
+% #1: University/Institution Name
+% #2: Date Range
+% #3: Degree/Course Name (and GPA)
+% #4: Location
+\newcommand{\educationEntryHeading}[4]{%
+  \item
+    \begin{tabular*}{1.0\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+      \textbf{\large #1} &
+      \textbf{\small #2} \\[2pt]
+      \textit{\small #3} &
+      \textit{\small #4} \\
+    \end{tabular*}
+}
+
+% --- Command for the heading of a Work Experience entry ---
+% #1: Company Name
+% #2: Date Range
+% #3: Job Title
+% #4: Location
+% #5: Tech Stack (Skills should be provided here)
+\newcommand{\experienceEntryHeading}[5]{%
+  \vspace{0pt}\item
+    \begin{tabular*}{1.0\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+      \textbf{\large #1} &
+      \textbf{\small #2} \\[1.5pt]
+      \textit{\small #3} &
+      \textit{\small #4} \\[1pt]
+      \multicolumn{2}{@{}l@{}}{\textit{#5}}
+    \end{tabular*}\vspace{1.5pt}
+}
+
+% --- Command for the heading of a project entry ---
+% #1: Project Title (potentially with hyperlink)
+% #2: Date Range
+\newcommand{\projectEntryHeading}[3]{%
+  \vspace{0pt}\item
+    \begin{tabular*}{1.0\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+      \textbf{\large #1} &
+      \textbf{\small #2} \\[1.5pt]
+      \multicolumn{2}{@{}l@{}}{\textit{#3}}
+    \end{tabular*}\vspace{1.5pt}
+}
+
+% --- Redefine the default bullet point symbol ---
+\renewcommand\labelitemi{$\bullet$} % Sets the primary list bullet to a standard bullet
+
+% --- Environment start/end for the main list holding experience/education/project entries ---
+% Added itemsep for spacing between entries
+\newcommand{\entryListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=3.5pt, topsep=0pt, parsep=0pt, partopsep=0pt]} % Starts itemize with no left margin/label, adds space between items
+\newcommand{\entryListEnd}{\end{itemize}} % Ends the itemize environment
+
+% --- Environment start/end for the bullet points within an entry ---
+% Adjusted margins and spacing for readability
+\newcommand{\bulletListStart}{\begin{itemize}[leftmargin=0.3in, label=\textbullet, itemsep=1.5pt, topsep=1.5pt, parsep=0pt, partopsep=0pt]}
+% Starts itemize with small indent, space between bullets, space before first bullet
+\newcommand{\bulletListEnd}{\end{itemize}} % Ends the itemize environment. Removed negative vspace.
+
+% --- Document Starts ---
+\begin{document}
+
+% ----------------- Heading -----------------
+\begin{center}
+    {\Huge Krishna Akasam} \\[3pt]
+    \small{
+    \faPhone~+1 (407) 706 5298 \quad
+    \faEnvelope~\href{mailto:krishnacs112k@gmail.com}{krishnacs112k@gmail.com}
+    \quad
+    \faGithub~\href{https://github.com/krishna-AK}{Github}
+    \quad
+    \href{https://leetcode.com/u/krishnaAk/}{\includegraphics[height=9pt]{leetcode-icon.png} LeetCode}
+    \quad
+    \faLinkedin~\href{https://www.linkedin.com/in/krishna-akasam-8155571a1/}{Linkedin}
+    }
+\end{center}
+\vspace{2pt}
+
+
+\vspace{-10pt}
+% ----------------- Education -----------------
+\section{Education}
+\entryListStart % Start the list for education entries
+  \educationEntryHeading
+    {University of Central Florida}{Aug 2023 -- April 2025} % #1 Institution, #2 Dates
+    {Master of Science, Computer Science (GPA: 3.87/4.0)}{Orlando, FL} % #3 Degree, #4 Location (Added GPA label)
+
+  % \educationEntryHeading % Example of adding Bachelor's back
+  %   {BMS Institute of Technology \& Management}{Aug 2017 -- Aug 2021}
+  %   {Bachelor of Engineering, Computer Science (GPA: 7.25/10.0)}{Bangalore, India}
+
+\entryListEnd % End the list for education entries
+
+% ----------------- Achievements -----------------
+% Consider merging this into Projects or Experience if space is needed
+\section{Achievements}
+% \vspace{4pt}
+\bulletListStart % Start a standard bullet list
+    \resumeBulletPoint{Built \href{https://fyndbest.com}{\textbf{FyndBest.com}} from scratch, a production-grade price comparison website that tracks thousands of electronics online daily in the Indian marketplace. Leveraged AI tools (like Cursor) for rapid development.}
+\bulletListEnd % End the bullet list
+\vspace{2pt}
+
+%% ----------------- Work Experience -----------------
+\section{Work Experience}
+\entryListStart
+
+\experienceEntryHeading
+  {Money View (Fintech Unicorn)}{Aug 2021 -- Jul 2023}
+  {FullStack Software Engineer}{Bangalore, India}
+  {React, TypeScript, Java, Spring Boot, AWS, REST APIs, Microservices}
+  \bulletListStart
+    \resumeBulletPoint{Real-Time Analytics Dashboard: Designed and implemented a React and TypeScript-based dashboard with Material UI and Recharts, providing real-time and historical analytics on loan statuses (disbursed, approved, onboarded, etc.) across all partners. Architected a data pipeline using Debezium CDC, Kafka, and TimescaleDB to deliver actionable business insights.}
+    \resumeBulletPoint{Partner Integration: Engineered robust backend modules to seamlessly onboard Piramal Finance, a new NBFC partner, into Money View's lending ecosystem, driving over \$10M in monthly transactions and supporting secure, scalable financial operations.}
+    \resumeBulletPoint{Microservice Migration: Led Clix Capital's integration transition to a dedicated microservice, achieving zero downtime while enhancing scalability and risk management through optimized API performance.}
+    \resumeBulletPoint{High-Performance Document Generation: Developed a scalable AWS Lambda-powered system for generating loan agreements, reducing processing times by 70\% and significantly increasing throughput and operational efficiency.}
+  \bulletListEnd
+
+\experienceEntryHeading
+  {Money View}{Mar 2021 -- Jul 2021}
+  {Software Engineer Intern}{Bangalore, India}
+  {Java, Spring Boot, AWS SQS, Microservices}
+  \bulletListStart
+    \resumeBulletPoint{Workflow Automation: Automated loan application workflows, reducing processing times and increasing throughput by streamlining backend operations and supporting business growth.}
+    \resumeBulletPoint{Asynchronous Messaging: Built a reliable, scalable SQS-based messaging framework to enhance inter-service communication, improving system dependability and resilience.}
+  \bulletListEnd
+
+\entryListEnd
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ----------------- Projects -----------------
+\section{Projects}
+\entryListStart % Start the list for project entries
+
+  \projectEntryHeading % Use the custom command for a project heading
+    {Capsule-based Autoencoder for Deep Image Manipulation (\href{https://github.com/krishna-AK/Deep-Image-Manipulation}{GitHub})}{Sep 2023 -- Nov 2023}
+    {Python, PyTorch, Deep Learning, CUDA}
+    \bulletListStart % Start the bullet list for this project
+      \resumeBulletPoint{Extended Adobe’s Swapping Autoencoder (from the “Deep Image Manipulation” paper) by integrating a Capsule Network–based encoder, enhancing feature extraction and structural accuracy in generated samples.}
+      \resumeBulletPoint{Trained and evaluated the model in PyTorch with CUDA acceleration on large image datasets for efficient GPU parallelism.}
+    \bulletListEnd % End the bullet list for this project
+
+  \projectEntryHeading % Use the custom command for a project heading
+    {AI-Powered Price Comparison Platform (\href{https://github.com/krishna-AK/Product-Aggregator-and-Tracker}{GitHub})}{Apr 2024 -- Jul 2024}
+    {Python, FastAPI, Angular, MongoDB, AWS, GitHub Actions}
+    \bulletListStart % Start the bullet list for this project
+      \resumeBulletPoint{Designed and built a full-stack application to track hundreds of product prices in real time across multiple e-commerce sites and product categories in the Indian marketplace.}
+      \resumeBulletPoint{Integrated LLM-driven pipelines to extract, normalize, and aggregate product details and pricing data for consistency across listings and categories.}
+      % \resumeBulletPoint{Deployed on AWS with Cloudflare security and set up CI/CD pipelines using GitHub Actions.}
+    \bulletListEnd % End the bullet list for this project
+
+\entryListEnd % End the list for project entries
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ----------------- Technical Skills -----------------
+\section{Technical Skills}
+\vspace{2pt}
+\bulletListStart
+  \resumeBulletPoint{\textbf{Frontend:} React, TypeScript, JavaScript, Material UI, React Navigation, Recharts, Jest, Webpack, HTML5/CSS3}
+  \resumeBulletPoint{\textbf{Backend \& Architecture:} Java, Spring Boot, Microservices, REST APIs, Kafka, AWS Lambda, MySQL, SQS}
+  \resumeBulletPoint{\textbf{Development Practices:} Test-Driven Development, Code Reviews, Performance Optimization, Web Security, CI/CD, Git}
+  \resumeBulletPoint{\textbf{Professional:} Technical Leadership, Product Lifecycle, Cross-team Collaboration, Mentorship, Agile Methodologies}
+\bulletListEnd
+
+\end{document}
+% --- Document Ends ---

@@ -1,0 +1,9 @@
+// project name : resume agent
+
+
+
+// we need to have a resume latex file which is in latex format, where i will place my resume content in latex format
+
+// I also need another python file which has the functionality to render pdf based on the latex content
+
+// so using these basically i can quickly make edits to my resume and see the rendered pdf 
